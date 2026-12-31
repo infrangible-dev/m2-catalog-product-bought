@@ -16,10 +16,10 @@ use Infrangible\CatalogProductBought\Model\ResourceModel\Bought;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
+use Magento\Framework\DB\Statement\Pdo\Mysql;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Zend_Db_Statement_Exception;
-use Zend_Db_Statement_Interface;
 
 /**
  * Tests storing the products bought together.
@@ -43,7 +43,7 @@ class BoughtTest extends TestCase
         $rows[] = ['product_id' => '2', 'bought_product_id' => '1', 'order_count' => '5'];
         $rows[] = false;
 
-        $statement = $this->createStub(Zend_Db_Statement_Interface::class);
+        $statement = $this->createStub(Mysql::class);
         $statement->method('fetch')->willReturnOnConsecutiveCalls(...$rows);
 
         $connection = $this->createStub(AdapterInterface::class);
