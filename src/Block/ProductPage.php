@@ -12,13 +12,12 @@ namespace Infrangible\CatalogProductBought\Block;
 
 use FeWeDev\Base\Variables;
 use Infrangible\CatalogProductBought\Helper\Data;
-use Infrangible\CatalogProductBought\Model\ProductList;
+use Infrangible\CatalogProductBought\Model\ResourceModel\Bought;
+use Infrangible\CatalogProductListBlock\Model\ProductLoader;
+use Infrangible\CatalogProductListBlock\Model\ProductRenderer;
 use Infrangible\Core\Helper\Registry;
-use Magento\Catalog\Block\Product\ImageFactory;
-use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Infrangible\Core\Helper\Stores;
 use Magento\Catalog\Model\Product;
-use Magento\Checkout\Helper\Cart;
-use Magento\Framework\Phrase;
 use Magento\Framework\View\Element\Template;
 
 /**
@@ -28,11 +27,11 @@ class ProductPage extends Products
 {
     /**
      * @param Template\Context $context
+     * @param ProductLoader $productLoader
+     * @param ProductRenderer $productRenderer
      * @param Data $boughtHelper
-     * @param ProductList $productList
-     * @param ImageFactory $imageFactory
-     * @param ReviewRendererInterface $reviewRenderer
-     * @param Cart $cartHelper
+     * @param Bought $boughtResource
+     * @param Stores $storeHelper
      * @param Variables $variables
      * @param Registry $registryHelper
      * @param array $data
@@ -41,23 +40,22 @@ class ProductPage extends Products
      */
     public function __construct(
         Template\Context $context,
+        ProductLoader $productLoader,
+        ProductRenderer $productRenderer,
         Data $boughtHelper,
-        ProductList $productList,
-        ImageFactory $imageFactory,
-        ReviewRendererInterface $reviewRenderer,
-        Cart $cartHelper,
-        Variables $variables,
+        Bought $boughtResource,
+        Stores $storeHelper,
+        protected Variables $variables,
         protected Registry $registryHelper,
         array $data = []
     ) {
         parent::__construct(
             $context,
+            $productLoader,
+            $productRenderer,
             $boughtHelper,
-            $productList,
-            $imageFactory,
-            $reviewRenderer,
-            $cartHelper,
-            $variables,
+            $boughtResource,
+            $storeHelper,
             $data
         );
     }
@@ -87,10 +85,10 @@ class ProductPage extends Products
     /**
      * Returns the heading of the list.
      *
-     * @return Phrase
+     * @return string
      */
-    public function getTitle(): Phrase
+    public function getTitle(): string
     {
-        return __('Customers who bought this product also bought');
+        return __('Customers who bought this product also bought')->render();
     }
 }

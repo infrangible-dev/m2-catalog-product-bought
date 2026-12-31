@@ -12,13 +12,12 @@ namespace Infrangible\CatalogProductBought\Block;
 
 use FeWeDev\Base\Variables;
 use Infrangible\CatalogProductBought\Helper\Data;
-use Infrangible\CatalogProductBought\Model\ProductList;
-use Magento\Catalog\Block\Product\ImageFactory;
-use Magento\Catalog\Block\Product\ReviewRendererInterface;
-use Magento\Checkout\Helper\Cart;
+use Infrangible\CatalogProductBought\Model\ResourceModel\Bought;
+use Infrangible\CatalogProductListBlock\Model\ProductLoader;
+use Infrangible\CatalogProductListBlock\Model\ProductRenderer;
+use Infrangible\Core\Helper\Stores;
 use Magento\Checkout\Model\Session;
 use Magento\Framework\Exception\LocalizedException;
-use Magento\Framework\Phrase;
 use Magento\Framework\View\Element\Template;
 use Magento\Quote\Model\Quote\Item;
 
@@ -29,11 +28,11 @@ class CartPage extends Products
 {
     /**
      * @param Template\Context $context
+     * @param ProductLoader $productLoader
+     * @param ProductRenderer $productRenderer
      * @param Data $boughtHelper
-     * @param ProductList $productList
-     * @param ImageFactory $imageFactory
-     * @param ReviewRendererInterface $reviewRenderer
-     * @param Cart $cartHelper
+     * @param Bought $boughtResource
+     * @param Stores $storeHelper
      * @param Variables $variables
      * @param Session $checkoutSession
      * @param array $data
@@ -42,23 +41,22 @@ class CartPage extends Products
      */
     public function __construct(
         Template\Context $context,
+        ProductLoader $productLoader,
+        ProductRenderer $productRenderer,
         Data $boughtHelper,
-        ProductList $productList,
-        ImageFactory $imageFactory,
-        ReviewRendererInterface $reviewRenderer,
-        Cart $cartHelper,
-        Variables $variables,
+        Bought $boughtResource,
+        Stores $storeHelper,
+        protected Variables $variables,
         protected Session $checkoutSession,
         array $data = []
     ) {
         parent::__construct(
             $context,
+            $productLoader,
+            $productRenderer,
             $boughtHelper,
-            $productList,
-            $imageFactory,
-            $reviewRenderer,
-            $cartHelper,
-            $variables,
+            $boughtResource,
+            $storeHelper,
             $data
         );
     }
@@ -97,10 +95,10 @@ class CartPage extends Products
     /**
      * Returns the heading of the list.
      *
-     * @return Phrase
+     * @return string
      */
-    public function getTitle(): Phrase
+    public function getTitle(): string
     {
-        return __('Customers who bought these products also bought');
+        return __('Customers who bought these products also bought')->render();
     }
 }
