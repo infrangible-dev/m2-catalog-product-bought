@@ -67,7 +67,7 @@ class ProductPage extends Products
      *
      * @return string
      */
-    protected function getArea(): string
+    protected function getSettingsGroup(): string
     {
         return 'product_page';
     }

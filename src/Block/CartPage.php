@@ -68,7 +68,7 @@ class CartPage extends Products
      *
      * @return string
      */
-    protected function getArea(): string
+    protected function getSettingsGroup(): string
     {
         return 'cart';
     }

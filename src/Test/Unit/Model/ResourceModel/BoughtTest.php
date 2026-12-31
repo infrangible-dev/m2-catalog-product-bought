@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Infrangible\CatalogProductBought\Test\Unit\Model\ResourceModel;
 
+use Exception;
 use FeWeDev\Base\Variables;
 use Infrangible\CatalogProductBought\Model\ResourceModel\Bought;
 use Magento\Framework\App\ResourceConnection;
@@ -17,6 +18,7 @@ use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Zend_Db_Statement_Exception;
 use Zend_Db_Statement_Interface;
 
 /**
@@ -28,6 +30,7 @@ class BoughtTest extends TestCase
      * Only the first products of each product are kept.
      *
      * @return void
+     * @throws Zend_Db_Statement_Exception
      */
     public function testLimitPerProduct(): void
     {
@@ -38,9 +41,10 @@ class BoughtTest extends TestCase
         }
 
         $rows[] = ['product_id' => '2', 'bought_product_id' => '1', 'order_count' => '5'];
+        $rows[] = false;
 
         $statement = $this->createStub(Zend_Db_Statement_Interface::class);
-        $statement->method('fetch')->willReturnOnConsecutiveCalls(...[...$rows, false]);
+        $statement->method('fetch')->willReturnOnConsecutiveCalls(...$rows);
 
         $connection = $this->createStub(AdapterInterface::class);
         $connection->method('select')->willReturn($this->createStub(Select::class));
@@ -63,6 +67,7 @@ class BoughtTest extends TestCase
      * All pairs are written in several steps within one transaction.
      *
      * @return void
+     * @throws Exception
      */
     public function testReplacePairs(): void
     {
@@ -93,6 +98,7 @@ class BoughtTest extends TestCase
      * An error keeps the previous products.
      *
      * @return void
+     * @throws Exception
      */
     public function testError(): void
     {
