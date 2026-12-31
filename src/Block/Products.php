@@ -85,14 +85,26 @@ abstract class Products extends Template implements IdentityInterface
      */
     public function getProducts(): array
     {
-        if ($this->products === null) {
-            $this->products = $this->boughtHelper->isShown($this->getSettingsGroup()) ? $this->productList->getProducts(
-                $this->getSourceProductIds(),
-                $this->boughtHelper->getProductCount($this->getSettingsGroup())
-            ) : [];
-        }
+        $this->products ??= $this->loadProducts();
 
         return $this->products;
+    }
+
+    /**
+     * Loads the products, if the list is enabled.
+     *
+     * @return Product[]
+     */
+    private function loadProducts(): array
+    {
+        if (! $this->boughtHelper->isShown($this->getSettingsGroup())) {
+            return [];
+        }
+
+        return $this->productList->getProducts(
+            $this->getSourceProductIds(),
+            $this->boughtHelper->getProductCount($this->getSettingsGroup())
+        );
     }
 
     /**
