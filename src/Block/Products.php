@@ -62,7 +62,7 @@ abstract class Products extends Template implements IdentityInterface
      *
      * @return string
      */
-    abstract protected function getArea(): string;
+    abstract protected function getSettingsGroup(): string;
 
     /**
      * Returns the IDs of the products whose buyers are considered.
@@ -86,9 +86,9 @@ abstract class Products extends Template implements IdentityInterface
     public function getProducts(): array
     {
         if ($this->products === null) {
-            $this->products = $this->boughtHelper->isShown($this->getArea()) ? $this->productList->getProducts(
+            $this->products = $this->boughtHelper->isShown($this->getSettingsGroup()) ? $this->productList->getProducts(
                 $this->getSourceProductIds(),
-                $this->boughtHelper->getProductCount($this->getArea())
+                $this->boughtHelper->getProductCount($this->getSettingsGroup())
             ) : [];
         }
 
@@ -102,11 +102,10 @@ abstract class Products extends Template implements IdentityInterface
      */
     public function getIdentities(): array
     {
-        $identities = [];
-
-        foreach ($this->getProducts() as $product) {
-            $identities[] = $product->getIdentities();
-        }
+        $identities = array_map(
+            static fn (Product $product): array => $product->getIdentities(),
+            $this->getProducts()
+        );
 
         return array_values(array_unique(array_merge(...$identities)));
     }

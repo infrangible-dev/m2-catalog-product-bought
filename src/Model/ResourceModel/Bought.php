@@ -17,6 +17,7 @@ use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
 use Magento\Sales\Model\Order;
+use Zend_Db_Statement_Exception;
 
 /**
  * Counts the orders that contain two products and stores the result per store.
@@ -59,6 +60,7 @@ class Bought
      *
      * @return Generator
      * @phpstan-return Generator<int, array{store_id: int, product_id: int, bought_product_id: int, order_count: int}>
+     * @throws Zend_Db_Statement_Exception
      */
     public function getPairs(int $storeId, int $days, int $minimumOrders): Generator
     {
@@ -67,7 +69,13 @@ class Bought
         $currentProductId = 0;
         $count = 0;
 
-        for ($row = $statement->fetch(); is_array($row); $row = $statement->fetch()) {
+        while (true) {
+            $row = $statement->fetch();
+
+            if (! is_array($row)) {
+                break;
+            }
+
             $productId = $this->variables->intValue($row[ 'product_id' ] ?? 0);
 
             if ($productId !== $currentProductId) {
