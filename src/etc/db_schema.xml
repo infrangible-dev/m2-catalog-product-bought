@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_catalog_product_bought" resource="default" engine="innodb" comment="Products Bought Together">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="int" name="bought_product_id" unsigned="true" nullable="false" comment="ID of the Product Bought Together"/>
+        <column xsi:type="int" name="order_count" unsigned="true" nullable="false" default="0" comment="Number of Orders"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="product_id"/>
+            <column name="bought_product_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_CATALOG_PRODUCT_BOUGHT_STORE_ID_STORE_STORE_ID" table="infrangible_catalog_product_bought" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+</schema>
