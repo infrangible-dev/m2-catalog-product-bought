@@ -1,0 +1,14 @@
+{
+    "infrangible_catalog_product_bought": {
+        "column": {
+            "store_id": true,
+            "product_id": true,
+            "bought_product_id": true,
+            "order_count": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_CATALOG_PRODUCT_BOUGHT_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}

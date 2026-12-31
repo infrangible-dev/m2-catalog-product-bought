@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <infrangible_catalogproductbought>
+            <general>
+                <enabled>0</enabled>
+                <days>365</days>
+                <minimum_orders>2</minimum_orders>
+            </general>
+            <product_page>
+                <enabled>1</enabled>
+                <product_count>4</product_count>
+            </product_page>
+            <cart>
+                <enabled>0</enabled>
+                <product_count>4</product_count>
+            </cart>
+        </infrangible_catalogproductbought>
+    </default>
+</config>
