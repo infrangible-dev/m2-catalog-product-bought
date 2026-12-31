@@ -173,7 +173,7 @@ class Bought
         $select->limit($limit);
 
         return array_map(
-            fn (mixed $productId): int => $this->variables->intValue($productId),
+            $this->variables->intValue(...),
             array_values($connection->fetchCol($select))
         );
     }
