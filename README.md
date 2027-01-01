@@ -56,6 +56,9 @@ Product pages in the full page cache show the new products as soon as Magento re
 
 The list on the storefront is made for Luma and themes based on it.
 
+For the Hyvä theme:
+[Infrangible Catalog Product List Block Hyvä](https://www.infrangible.dev/modules/catalog-product-list-block-hyva).
+
 ## Installation
 
 ```bash
